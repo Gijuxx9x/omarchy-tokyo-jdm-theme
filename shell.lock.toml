@@ -1,0 +1,11 @@
+background       = "#120a24"
+background-alpha = 0.78
+text             = "#fff1e6"
+placeholder      = "#b79cff"
+text-error       = "#ff5e5b"
+border           = "rgba(8a5cffee) rgba(00f0ffee) rgba(ff3e8aee) 45deg"
+border-active    = "rgba(8a5cffee) rgba(00f0ffee) rgba(ff3e8aee) 45deg"
+border-error     = "#ff5e5b"
+border-alpha     = 1.0
+selection        = "#00f0ff"
+selection-alpha  = 0.45
