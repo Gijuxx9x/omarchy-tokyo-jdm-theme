@@ -1,0 +1,100 @@
+#!/bin/bash
+
+# Tokto JDM: pixel-art screensaver launcher. Shadows Omarchy's
+# omarchy-launch-screensaver through PATH (this directory is put first at the
+# end of ~/.bash_profile, which Omarchy's `bash -lc` launches read). Same contract as the stock script:
+# one window per monitor, class org.omarchy.screensaver, "force" argument.
+#
+# Back to the stock screensaver:  tokto-screensaver off   (and "on" to return)
+
+STOCK=/usr/share/omarchy/bin/omarchy-launch-screensaver
+DIR="$HOME/.local/share/tokto-screensaver"
+PY=/usr/bin/python3
+
+# Stock screensaver when switched off, or when something this one needs is missing.
+if [[ -f $HOME/.local/state/omarchy/toggles/tokto-screensaver-off ]] ||
+  ! "$PY" -c 'import numpy, PIL, PySide6.QtOpenGL' >/dev/null 2>&1 || [[ ! -f $DIR/tokto_saver.py ]]; then
+  exec "$STOCK" "$@"
+fi
+
+# Exit early if a screensaver is already running
+pgrep -f '[o]rg.omarchy.screensaver' >/dev/null && exit 0
+
+# Allow screensaver to be turned off but also force started
+if omarchy-toggle-enabled screensaver-off && [[ $1 != "force" ]]; then
+  exit 1
+fi
+
+# The bar is a layer above every window, and Hyprland only fades it for a fullscreen window of
+# the normal workspace, not of the special workspace the screensaver lives on. So park it
+# (Omarchy's own bar-off flag) while the screensaver is up, unless the user had parked it already.
+# The mark says "we did it": a leftover from a crash is undone here, at `tokto-screensaver
+# recover` (run at login) and by the watcher at the end of this script.
+BAR_FLAG="$HOME/.local/state/omarchy/toggles/bar-off"
+BAR_MARK="$HOME/.local/state/tokto-screensaver-hid-bar"
+restore_bar() {
+  if [[ -f $BAR_MARK ]]; then
+    rm -f "$BAR_MARK" "$BAR_FLAG"
+    omarchy-shell -q omarchy.bar syncHidden
+  fi
+}
+restore_bar
+if [[ ! -f $BAR_FLAG ]]; then
+  mkdir -p "$(dirname "$BAR_FLAG")"
+  touch "$BAR_MARK" "$BAR_FLAG"
+  omarchy-shell -q omarchy.bar syncHidden
+fi
+
+focused=$(omarchy-hyprland-monitor-focused)
+
+hypr_focus_monitor() {
+  hyprctl dispatch "hl.dsp.focus({ monitor = \"$1\" })" >/dev/null 2>&1 || hyprctl dispatch focusmonitor "$1" >/dev/null
+}
+
+hypr_exec() {
+  local command
+  printf -v command '%q ' "$@"
+
+  hyprctl dispatch "hl.dsp.exec_cmd([[[workspace $workspace] $command]])" >/dev/null 2>&1 ||
+    hyprctl dispatch exec -- "[workspace $workspace]" bash -lc "$command" >/dev/null
+}
+
+SOCKET="$XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket2.sock"
+exec {events}< <(socat -U - "UNIX-CONNECT:$SOCKET")
+
+wait_for_screensaver_window() {
+  local line deadline=$((SECONDS + 5))
+  while ((SECONDS < deadline)) && IFS= read -r -t $((deadline - SECONDS)) -u "$events" line; do
+    [[ $line == openwindow\>\>*,org.omarchy.screensaver,* ]] && return 0
+  done
+}
+
+# One launch time for every window: the scene builds itself, falls apart and is rebuilt on the
+# same clock and with the same random effects on all monitors. The first build starts 2 s
+# after "born": late enough for the last window to be up (about half a second per monitor).
+born=$(awk -v n="$(hyprctl monitors -j | jq length)" -v t="$(date +%s.%N)" 'BEGIN { printf "%.3f", t - 1.0 + 0.45 * (n - 1) }')
+# testing: TOKTO_SAVER_BORN=<epoch seconds> pretends the launch happened then (real-test-fx.sh
+# uses it to start a few seconds before a fall)
+[[ -n $TOKTO_SAVER_BORN ]] && born=$TOKTO_SAVER_BORN
+
+# Each window works out its own slice of the shared world from `hyprctl monitors -j`.
+while read -r m special; do
+  hypr_focus_monitor "$m"
+  # Share a special workspace that is already showing, like the scratchpad, so it is still open afterwards.
+  workspace=${special:-special:screensaver-$m}
+
+  hypr_exec "$PY" "$DIR/tokto_saver.py" --class org.omarchy.screensaver --monitor "$m" --born "$born"
+
+  wait_for_screensaver_window
+done < <(hyprctl monitors -j | jq -r '.[] | "\(.name) \(.specialWorkspace.name)"')
+
+hypr_focus_monitor "$focused"
+
+# Once every screensaver is gone: bring the bar back and hand focus to the monitor that had it.
+(
+  while hyprctl clients -j | SCREENSAVER=org.omarchy.screensaver jq -e 'any(.[]; .mapped and .class == env.SCREENSAVER)' >/dev/null; do
+    IFS= read -r -u "$events" line || break
+  done
+  restore_bar
+  hypr_focus_monitor "$focused"
+) >/dev/null 2>&1 &
