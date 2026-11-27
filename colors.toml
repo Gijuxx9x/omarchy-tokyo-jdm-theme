@@ -1,0 +1,30 @@
+accent = "#00f0ff"
+cursor = "#00f0ff"
+foreground = "#fff1e6"
+background = "#120a24"
+selection_foreground = "#ffffff"
+selection_background = "#3a2466"
+
+color0 = "#24163f"
+color1 = "#ff5e5b"
+color2 = "#7ee0a5"
+color3 = "#ffd36e"
+color4 = "#7aa2ff"
+color5 = "#b79cff"
+color6 = "#00f0ff"
+color7 = "#f3e6ff"
+color8 = "#6a5a92"
+color9 = "#ff8a87"
+color10 = "#a5f0c4"
+color11 = "#ffe39e"
+color12 = "#a3bfff"
+color13 = "#d2c2ff"
+color14 = "#7ff8ff"
+color15 = "#ffffff"
+
+# Bordures Hyprland : violet nuit → cyan néon (Néon × City Pop), inactives violet translucide
+hyprland_active_border = "rgba(8a5cffee) rgba(00f0ffee) 45deg"
+hyprland_inactive_border = "rgba(3a246699)"
+
+# Touche City Pop : pêche du coucher de soleil (utilisée par les apps qui ont un « orange »)
+orange = "#ffa36c"

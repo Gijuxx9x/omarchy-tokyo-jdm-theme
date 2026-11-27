@@ -1,0 +1,27 @@
+    /**
+    * @name Omarchy
+    * @author @bypass_
+    * @version 0.1.0
+    * @description Match Omarchy system theme.
+    * @source https://github.com/imbypass/base16-Discord
+    **/
+    @import url("https://imbypass.github.io/base16-discord/omarchy-discord.theme.css");
+
+    :root {
+        --color00: #120a24;
+        --color01: #352c41;
+        --color02: #584e5d;
+        --color03: #6a5a92;
+        --color04: #8f8b92;
+        --color05: #00f0ff;
+        --color06: #d2cbcc;
+        --color07: #fff1e6;
+        --color08: #ff5e5b;
+        --color09: #00f0ff;
+        --color10: #ffffff;
+        --color11: #7ee0a5;
+        --color12: #00f0ff;
+        --color13: #00f0ff;
+        --color14: #00f0ff;
+        --color15: #7c7a81;
+    }
