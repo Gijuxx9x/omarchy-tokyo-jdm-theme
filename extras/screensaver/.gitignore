@@ -1,4 +1,5 @@
 __pycache__/
-*.pyc
-*.pyo
+*.py[cod]
+*.bak.*
+atlas-*.npy
 *.png

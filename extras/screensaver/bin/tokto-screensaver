@@ -1,11 +1,11 @@
 #!/bin/bash
-# Tokto JDM pixel-art screensaver: on | off | status | test | recover | preview [scene]
+# Tokyo JDM pixel-art screensaver: on | off | status | test | recover | preview [scene]
 flag="$HOME/.local/state/omarchy/toggles/tokto-screensaver-off"
 case "${1:-status}" in
-  on) rm -f "$flag"; echo "Economiseur pixel art Tokto JDM : actif" ;;
+  on) rm -f "$flag"; echo "Economiseur pixel art Tokyo JDM : actif" ;;
   off) mkdir -p "$(dirname "$flag")"; touch "$flag"; echo "Economiseur d'origine Omarchy : actif" ;;
-  status) [[ -f $flag ]] && echo "origine (Omarchy)" || echo "pixel art (Tokto JDM)" ;;
-  test) exec "$HOME/.local/share/tokto-screensaver/bin/omarchy-launch-screensaver" force ;;
+  status) [[ -f $flag ]] && echo "origine (Omarchy)" || echo "pixel art (Tokyo JDM)" ;;
+  test) TOKTO_SCREENSAVER_TEST=1 exec "$HOME/.local/share/tokto-screensaver/bin/omarchy-launch-screensaver" force ;;
   preview) cd "$HOME/.local/share/tokto-screensaver" && exec /usr/bin/python3 tokto_saver.py --window ${2:+--scene "$2"} ;;
   recover)  # the screensaver parks the bar while it runs; put it back if a crash or a power cut left it parked
     mark="$HOME/.local/state/tokto-screensaver-hid-bar"

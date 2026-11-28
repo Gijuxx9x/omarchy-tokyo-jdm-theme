@@ -1,4 +1,4 @@
-# Tokto JDM Style Theme — Néon × City Pop (Omarchy 4.5)
+# Tokyo JDM Theme — Néon × City Pop (Omarchy 4.5)
 
 Thème **Omarchy 4.5** calé sur une ambiance **Tokyo Midnight × City Pop 80s**, en *liquid glass* :
 Porsche 964 Osaka Midnight · Supra A80 Osaka Memories · Silvia S13 Tokyo Reflections.
@@ -21,14 +21,25 @@ Porsche 964 Osaka Midnight · Supra A80 Osaka Memories · Silvia S13 Tokyo Refle
 ## Installation
 
 ```bash
-omarchy theme install https://github.com/Gijuxx9x/omarchy-tokto-jdm-theme
-omarchy theme set omarchy-tokto-jdm-theme
+omarchy theme install https://github.com/Gijuxx9x/omarchy-tokyo-jdm-theme
 ```
+
+Sur Omarchy 4.5, cette commande installe et sélectionne `tokyo-jdm`. Une copie locale existante peut garder son ancien nom (`tokto-jdm-style-theme`).
+
+### Écran de veille animé Tokyo Screensaver
+
+Depuis la racine de ta copie du thème :
+
+```bash
+bash extras/screensaver/install.sh
+```
+
+L’installation est séparée de l’application du thème : elle ne change ni le délai d’inactivité, ni les fonds d’écran, ni l’écran de verrouillage. Tokyo Screensaver se lance avec **Tokyo JDM** ; les autres thèmes gardent l’économiseur Omarchy. `tokto-screensaver off` rétablit celui d’Omarchy même sous Tokyo JDM. [Dépendances et aperçu](extras/screensaver/README.md).
 
 Pour appliquer également l'écran de démarrage / connexion / extinction (**Plymouth & SDDM**) :
 
 ```bash
-omarchy plymouth set-by-theme omarchy-tokto-jdm-theme
+omarchy plymouth set-by-theme tokyo-jdm
 ```
 
 ## `extras/` : ce qui vit hors du dossier du thème

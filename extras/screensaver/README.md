@@ -1,4 +1,4 @@
-# Tokyo Screensaver (Tokto JDM — 4K Pixel Art)
+# Tokyo Screensaver (Tokyo JDM Theme — 4K Pixel Art)
 
 Écran de veille pixel art HD (Néon × City Pop) pour Omarchy et Hyprland : autoroute surélevée de Tokyo (Wangan), 7 voitures JDM iconiques (GT-R R34, RX-7 FD, Supra MK4, GT-R R35, Honda NSX, Porsche 964 RWB, AE86 Trueno), Shinkansen, Mont Fuji, Tokyo Tower, château d’Osaka, torii, konbini, stand ramen et pluie nocturne très fine avec reflets mouillés.
 
@@ -25,23 +25,13 @@ Scènes disponibles : `sunset`, `dusk`, `midnight`, `deep` (ou cycle continu par
 
 ## Intégration Omarchy
 
-Le lanceur fourni utilise les commandes d’Omarchy, `hyprctl`, `jq` et `socat`. Les chemins et commandes `tokto-*` sont conservés pour la compatibilité.
+Sur Omarchy, vérifie que `python-numpy`, `python-pillow`, `pyside6`, `jq` et `socat` sont installés. Lance `bash install.sh` depuis ce dossier (sans `sudo`). Le script copie uniquement les sources et lanceurs nécessaires et sauvegarde les fichiers qu’il remplace (`.bak.*`). Il ajoute le lanceur au profil Bash de connexion sans changer le délai de veille.
 
-Pour installer ou mettre à jour depuis la racine du dépôt :
-
-```sh
-install -Dm644 -t "$HOME/.local/share/tokto-screensaver" tokto_*.py
-install -Dm755 bin/omarchy-launch-screensaver "$HOME/.local/share/tokto-screensaver/bin/omarchy-launch-screensaver"
-install -Dm755 bin/tokto-screensaver "$HOME/.local/bin/tokto-screensaver"
-```
-
-Pour que le lanceur automatique soit trouvé avant le lanceur d’origine, ajouter à la fin de `~/.bash_profile` :
-
-```sh
-export PATH="$HOME/.local/share/tokto-screensaver/bin:$PATH"
-```
+L’économiseur personnalisé se lance seulement quand Tokyo JDM Theme est sélectionné (`tokyo-jdm`, `omarchy-tokyo-jdm-theme`, ou les anciens noms `tokto-jdm`, `tokto-jdm-style-theme`, `omarchy-tokto-jdm-theme`). Le délai reste celui d’Omarchy ; le verrouillage et l’écran de connexion restent distincts.
 
 Commandes utiles :
-- `tokto-screensaver test` : lance l’écran de veille plein écran
+- `tokto-screensaver test` : lance l’écran de veille plein écran (même depuis un autre thème, sauf si désactivé)
 - `tokto-screensaver preview [scene]` : ouvre une fenêtre de prévisualisation
-- `tokto-screensaver off` / `tokto-screensaver on` : bascule entre l’économiseur d’origine Omarchy et Tokyo Screensaver
+- `tokto-screensaver off` / `tokto-screensaver on` : désactive ou réactive l’animation sous Tokyo JDM
+
+L’ancien dépôt `Gijuxx9x/tokyo-screensaver` (archivé) est fusionné ici avec son historique. Les chemins et commandes `tokto-*` restent pour la compatibilité. Aucun cache ni sauvegarde du PC n’est inclus.

@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Tokto JDM: pixel-art screensaver launcher. Shadows Omarchy's
+# Tokyo JDM Theme: pixel-art screensaver launcher. Shadows Omarchy's
 # omarchy-launch-screensaver through PATH (this directory is put first at the
 # end of ~/.bash_profile, which Omarchy's `bash -lc` launches read). Same contract as the stock script:
 # one window per monitor, class org.omarchy.screensaver, "force" argument.
@@ -10,6 +10,16 @@
 STOCK=/usr/share/omarchy/bin/omarchy-launch-screensaver
 DIR="$HOME/.local/share/tokto-screensaver"
 PY=/usr/bin/python3
+
+# Omarchy removes the omarchy-/ -theme affixes on an install from GitHub.
+# Keep the original local slug and support existing direct clones, too.
+theme_file="$HOME/.local/state/omarchy/current/theme.name"
+theme=
+[[ ! -r $theme_file ]] || theme=$(< "$theme_file")
+case "$theme" in
+  tokyo-jdm|omarchy-tokyo-jdm-theme|tokto-jdm|tokto-jdm-style-theme|omarchy-tokto-jdm-theme) ;;
+  *) [[ ${TOKTO_SCREENSAVER_TEST:-} == 1 ]] || exec "$STOCK" "$@" ;;
+esac
 
 # Stock screensaver when switched off, or when something this one needs is missing.
 if [[ -f $HOME/.local/state/omarchy/toggles/tokto-screensaver-off ]] ||
