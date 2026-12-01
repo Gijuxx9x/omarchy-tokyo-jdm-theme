@@ -50,3 +50,11 @@ colors:
   syntax_number: "{{ orange }}"
   syntax_keyword: "{{ magenta }}"
   syntax_comment: "{{ mix muted foreground 35% }}"
+# Volet de gauche et onglets : texte presque blanc au lieu du gris (demande Gijux99, 2026-11-30).
+customCSS: |
+  [data-slot="sidebar"], [role="tablist"] {
+    --ui-text-secondary: color-mix(in srgb, var(--ui-base) 96%, transparent);
+    --ui-text-tertiary: color-mix(in srgb, var(--ui-base) 92%, transparent);
+    --ui-text-quaternary: color-mix(in srgb, var(--ui-base) 78%, transparent);
+    --color-muted-foreground: color-mix(in srgb, var(--ui-base) 92%, transparent);
+  }

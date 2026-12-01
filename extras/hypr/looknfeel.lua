@@ -62,5 +62,5 @@ o.transparent_window("com\\.nousresearch\\.hermes", "0.78 0.74")
 -- Hermes Agent Desktop toujours en mosaïque : mêmes marges que les autres fenêtres.
 o.window("com\\.nousresearch\\.hermes", { tile = true })
 
--- Marges réduites : 3 entre fenêtres, 6 autour, 2 sous la barre (au lieu de 5 / 10).
-hl.config({ general = { gaps_in = 3, gaps_out = { top = 2, right = 6, bottom = 6, left = 6 } } })
+-- Marges au minimum : fenêtres collées aux bords de l écran, 2 entre elles ; les coins arrondis restent.
+hl.config({ general = { gaps_in = 1, gaps_out = 0 } })
