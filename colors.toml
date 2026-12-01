@@ -19,7 +19,7 @@ bright_foreground = "#ffffff"
 
 # Bordures Hyprland : dégradé SVJ 3 couleurs (violet nuit → cyan néon → rose néon)
 hyprland_active_border = "rgba(8a5cffee) rgba(00f0ffee) rgba(ff3e8aee) 45deg"
-hyprland_inactive_border = "rgba(3a246699)"
+hyprland_inactive_border = "rgba(8a5cffee) rgba(00f0ffee) rgba(ff3e8aee) 45deg"
 active_border_color = "#00f0ff"
 active_tab_background = "#8a5cff"
 
