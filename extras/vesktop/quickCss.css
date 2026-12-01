@@ -1,0 +1,10 @@
+/* Tokyo JDM : retouches par-dessus le theme Discord (Nitro). Vider ce fichier pour revenir en arriere. */
+:root, .theme-dark, .theme-darker, .theme-midnight, .custom-theme-background {
+  --channels-default: #e6dcff !important;   /* noms de salons : lavande claire au lieu du gris */
+  --text-muted: #c9b8f5 !important;
+  --channel-icon: #c9b8f5 !important;
+  --interactive-normal: #e6dcff !important;
+}
+/* Panneau utilisateur en bas : violet nuit au lieu du rose pale */
+section[class*="panels"] { background: #1c1136 !important; }
+section[class*="panels"] [class*="nameplate"] { display: none !important; }
