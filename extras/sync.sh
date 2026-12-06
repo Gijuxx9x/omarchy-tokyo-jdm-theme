@@ -19,4 +19,7 @@ for m in "${MAP[@]}"; do
   mkdir -p "$(dirname "$dst")"
   if [ -d "$src" ]; then rsync -a $del --exclude='*.bak*' "$src/" "$dst/"; else cp -a "$src" "$dst"; fi
 done
+if [ "${1:-sync}" = restore ]; then
+  gsettings set org.gnome.desktop.wm.preferences button-layout ':minimize,close'
+fi
 echo "ok (${1:-sync})"

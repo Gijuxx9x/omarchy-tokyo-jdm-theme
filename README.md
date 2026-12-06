@@ -49,5 +49,9 @@ omarchy plymouth set-by-theme tokyo-jdm
 - Avant un commit : `extras/sync.sh` (recopie les fichiers en place vers `extras/`)
 - Sur une nouvelle install : `extras/sync.sh restore`
 
+### Commandes des fenêtres
+
+Après `extras/sync.sh restore`, recharge Hyprland avec `hyprctl reload`. Tokyo JDM masque la barre de titre ajoutée par Omarchy. Le mode `restore` règle aussi les boutons natifs de la session sur **Réduire** et **Fermer** pour les applications qui prennent en charge ce réglage (vérifié sur Helium). Pour une application sans boutons natifs, utilise **Super+M** et **Super+W**.
+
 Édité avec Theme Studio (`theme-studio`, projet `~/Projects/Tokto JDM Style Theme`).
 Le dock est dans son propre dépôt : `Gijuxx9x/omarchy-dock`.

@@ -64,3 +64,22 @@ o.window("com\\.nousresearch\\.hermes", { tile = true })
 
 -- Marges au minimum : fenêtres collées aux bords de l écran, 2 entre elles ; les coins arrondis restent.
 hl.config({ general = { gaps_in = 1, gaps_out = 0 } })
+
+-- Use application-provided controls instead of reserving a second titlebar.
+do
+  local paths = require("default.hypr.paths")
+  local file = io.open(paths.state_home .. "/omarchy/current/theme.name", "r")
+  local theme = file and file:read("*l")
+  if file then file:close() end
+  if theme == "tokyo-jdm" or theme == "tokto-jdm" or theme == "tokto-jdm-style-theme"
+      or theme == "omarchy-tokyo-jdm-theme" or theme == "omarchy-tokto-jdm-theme" then
+    local modes = require("default.hypr.workspace-modes")
+    local apply = modes.apply
+    modes.apply = function()
+      apply()
+      if hl.get_config("plugin.hyprbars.enabled") ~= nil then
+        hl.config({ plugin = { hyprbars = { enabled = false } } })
+      end
+    end
+  end
+end
