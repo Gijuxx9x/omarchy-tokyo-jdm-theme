@@ -58,3 +58,26 @@ customCSS: |
     --ui-text-quaternary: color-mix(in srgb, var(--ui-base) 78%, transparent);
     --color-muted-foreground: color-mix(in srgb, var(--ui-base) 92%, transparent);
   }
+  /* Projets vs discussions seules (demande Gijux99, 2026-12-11) */
+  .portal-sidebar .portal-project-group[data-open='true'] {
+    margin-block: 4px;
+    padding-bottom: 4px;
+    border-radius: 12px;
+    background: color-mix(in srgb, #b79cff 9%, transparent);
+  }
+  .portal-sidebar .portal-project-group[data-open='true'] > .portal-project-chats {
+    margin-inline-start: 1.05rem;
+    padding-inline-start: 0.4rem;
+    border-inline-start: 2px solid color-mix(in srgb, #b79cff 55%, transparent);
+  }
+  .portal-sidebar .portal-agent-projects:has([data-slot='portal-project-group']) + .portal-session-list::before {
+    content: "Sans projet";
+    display: block;
+    margin: 10px 10px 4px;
+    padding-top: 10px;
+    border-top: 1px solid color-mix(in srgb, var(--ui-base) 14%, transparent);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--ui-base) 50%, transparent);
+  }
