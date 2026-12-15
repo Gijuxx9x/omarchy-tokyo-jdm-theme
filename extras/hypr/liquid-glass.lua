@@ -41,3 +41,5 @@ hl.layer_rule({
 -- le portable), un peu plus prononcée ici. Remplace aussi la règle Hermes de
 -- looknfeel.lua (chargée avant). Pour revenir en arrière : supprimer ces lignes.
 o.window(".*", { opacity = "0.70 0.70" })
+-- Sauf Helium (vidéos) : opaque, comme avant.
+o.window("^helium$", { opacity = "1 1" })
