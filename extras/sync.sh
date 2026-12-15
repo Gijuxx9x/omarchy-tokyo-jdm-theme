@@ -10,6 +10,7 @@ MAP=(
   "themed:$HOME/.config/omarchy/themed"
   "hypr/neon-citypop.lua:$HOME/.config/hypr/neon-citypop.lua"
   "hypr/looknfeel.lua:$HOME/.config/hypr/looknfeel.lua"
+  "hypr/liquid-glass.lua:$HOME/.config/hypr/liquid-glass.lua"
   "icons/Tokto-Neon:$HOME/.local/share/icons/Tokto-Neon"
   "vesktop/quickCss.css:$HOME/.var/app/dev.vencord.Vesktop/config/vesktop/settings/quickCss.css"
 )
