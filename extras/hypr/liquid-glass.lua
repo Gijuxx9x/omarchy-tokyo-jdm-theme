@@ -8,7 +8,7 @@
 hl.config({
   decoration = {
     -- Coins arrondis « continus » (forme squircle) plutôt qu'en quart de cercle.
-    rounding = 15,
+    rounding = 10,
     rounding_power = 3.5,
 
     blur = {
